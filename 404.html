@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Daksh Jhamb</title><script>
+const links = {"videoediting":"video-editing","homeandbedding":"video-editing/home-and-bedding","brandpromos":"video-editing/brand-promos","pearlacademy":"video-editing/pearl-academy","podcasts":"video-editing/podcasts","podcastclips":"video-editing/podcast-clips","aivideos":"ai-videos","breakoutlabs":"ai-videos/breakout-labs","grillads":"ai-videos/grill-ads","creatorstyle":"ai-videos/creator-style","pixarstyle":"ai-videos/pixar-style","skinads":"ai-videos/skin-ads","pawmergency":"ai-videos/pawmergency","moreproductads":"ai-videos/more-product-ads","videography":"videography","homeandtextiles":"videography/home-and-textiles","brandsandevents":"videography/brands-and-events","harshitaandanilwedding":"videography/harshita-and-anil-wedding","graphicdesign":"graphic-design","brandwork":"graphic-design/brand-work","badriglass":"graphic-design/badri-glass","artposters":"graphic-design/art-posters","eventsandcampus":"graphic-design/events-and-campus","festiveandinvites":"graphic-design/festive-and-invites","logos":"graphic-design/logos","certifications":"certifications","about":"about","bedding":"video-editing/home-and-bedding","wedding":"videography/harshita-and-anil-wedding","certificates":"certifications","contact":"reach"};
+const parts = location.pathname.split('/').filter(Boolean), last = parts.pop() || '';
+const key = decodeURIComponent(last).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+const base = '/' + (parts.length ? parts.join('/') + '/' : '');
+location.replace(base + (links[key] ? '#' + links[key] : ''));
+</script></head><body><p><a href="/">Go to the portfolio</a></p></body></html>
