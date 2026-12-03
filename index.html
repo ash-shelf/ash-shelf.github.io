@@ -8,15 +8,16 @@
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zn4c68skdi");
-</script></head>
-<body>
+</script>
 <title>Daksh Jhamb | Video editor, videographer, AI ads</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Daksh Jhamb: AI advertising specialist, video editor and videographer. A one-screen shelf of work with a window to the mountains and Cue the cat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@500;700&family=Fragment+Mono&family=Gaegu:wght@400;700&family=Instrument+Sans:wght@400..600&display=swap">
-<style>
+</head>
+    <body>
+        <style>
 /* Layout: one screen, no scrolling. A fixed-size scene (1440x860 on wide screens, 390x940 on
    phones) is drawn once and scaled to fit the window. Projects sit big on the shelf and on the
    wall with their titles written above them; small things are decoration. Cue the cat walks the
@@ -1040,10 +1041,10 @@ function mediaFor(card, item, n){
   v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = item.poster ? 'none' : item.src ? 'metadata' : 'auto'; /* the tiny samples load whole, so shared files never queue behind each other */ v.disablePictureInPicture = true;
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('aria-hidden', 'true');
   if(item.poster) v.poster = item.poster;
-  v.dataset.src = item.src || `${SAMPLES[n % SAMPLES.length]}?c=${n}`; /* each stand-in gets its own address */
-  holder.appendChild(v);
+  if(item.src) v.dataset.src = item.src;
+    holder.appendChild(v);
   if(!item.src) holder.appendChild(make('span', 'g-sample', 'sample clip'));
-  card.video = v;
+ if(item.src) card.video = v;
   return holder;
 }
 function load(card){ const v = card.video; if(v && !v.getAttribute('src')){ if(v.poster){ v.src = v.dataset.src; if(card.at) v.addEventListener('loadedmetadata', () => { v.currentTime = card.at; }, {once:true}); } else { v.src = v.dataset.src + '#t=0.1'; watch(card, 2); } } }
@@ -1078,11 +1079,9 @@ function wire(card, item){
   card.addEventListener('blur', () => { if(!touchUI.matches) unpoint(); });
   card.addEventListener('keydown', e => { if(card.opens && e.key === 'Enter'){ e.preventDefault(); open(card); } });
   if(card.opens && !cert) card.addEventListener('dblclick', () => { if(!touchUI.matches) open(card); });
-  let tapped = 0;
   card.addEventListener('click', () => {
-    if(card.opens && cert){ open(card); return; }
+    if(card.opens && (cert || touchUI.matches)){ open(card); return; }
     if(!touchUI.matches) return;
-    const t = performance.now(); if(card.opens && t - tapped < 360){ tapped = 0; open(card); return; } tapped = t;
     if(!card.video) return; const on = card.classList.contains('playing'); card.stopped = on; on ? pause(card) : play(card); /* a tap stops or starts one */
   });
   if(card.opens && !cert && touchUI.matches){ /* a small button on the playing clip, for those who do not double tap */
@@ -1721,7 +1720,7 @@ function openViewer(i, from){
   $('#vTitle').textContent = it.title; $('#vPos').textContent = items.length > 1 ? `${viewerIdx + 1} of ${items.length}` : '';
   $('#vOpen').hidden = !it.drive; if(it.drive) $('#vOpen').href = view(it.drive);
   $('#vPrev').hidden = $('#vNext').hidden = items.length < 2;
-  showIn(it, it.drive && !inArtifact ? 'drive' : 'here');
+  showIn(it,it.src ? 'here' :  it.drive && !inArtifact ? 'drive' : 'here');
   if(viewer.hidden){ viewer.hidden = false; peek.hidden = true; bubble.hidden = true; $('#vClose').focus(); }
 }
 /* 'drive': Google Drive's player. 'here': the copy that came with the site (both have sound) */
@@ -1731,10 +1730,10 @@ function showIn(it, how){
   vFrame.textContent = '';
   let el;
   if(how === 'drive'){ el = document.createElement('iframe'); el.src = preview(it.drive); el.allow = 'autoplay; fullscreen'; el.allowFullscreen = true; el.title = it.title; }
-  else if(it.src){ el = document.createElement('video'); el.src = it.src; if(it.poster) el.poster = it.poster; el.controls = true; el.autoplay = true; el.loop = true; el.playsInline = true; }
+  else if(it.src){ el = document.createElement('video'); el.src = it.src; if(it.poster) el.poster = it.poster; el.controls = true; el.autoplay = true; el.loop = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', ''); }
   else if(it.img){ el = document.createElement('img'); el.src = it.img; el.alt = it.title; el.addEventListener('click', () => closeViewer()); }
   else { el = document.createElement('div'); el.className = 'v-fallback'; el.innerHTML = '<p>This one plays with sound on the live site. In this preview, open it in Google Drive.</p>'; }
-  vFrame.appendChild(el);
+  vFrame.appendChild(el); if(el.tagName === 'VIDEO'){ const p = el.play(); if(p && p.catch) p.catch(() => {}); }
 }
 function closeViewer(silent){
   if(viewer.hidden) return;
